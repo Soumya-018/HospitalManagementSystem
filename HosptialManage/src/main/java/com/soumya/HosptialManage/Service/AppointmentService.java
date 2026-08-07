@@ -33,6 +33,19 @@ public class AppointmentService {
        return appointmentRepository.save(appointment);
     }
 
+    @Transactional
+    public Appointment reAssignAppointmentToAnotherDoctor(Long appointmentId,Long doctorId){
+        Appointment appointment = appointmentRepository.findById(appointmentId).orElseThrow();
+        Doctor doctor = doctorRepository.findById(doctorId).orElseThrow();
+
+        appointment.setDoctor(doctor);
+        doctor.getAppointments().add(appointment);
+
+
+        return appointment;
+
+    }
+
 
 
 
