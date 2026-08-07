@@ -29,5 +29,13 @@ public class InsuranceService {
 
     }
 
+    public Patient disassociateInsuranceFromPatient(Long patientId){
+        Patient patient = patientRepository.findById(patientId)
+                .orElseThrow(()-> new EntityNotFoundException("patient not found with id:"+patientId));
+
+        patient.setInsurance(null);
+        return patient;
+    }
+
 
 }

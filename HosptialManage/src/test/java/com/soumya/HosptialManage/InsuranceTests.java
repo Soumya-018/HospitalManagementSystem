@@ -26,6 +26,10 @@ public class InsuranceTests {
                 .validUntil(LocalDate.of(2030, 12, 12)).build();
 
         Patient patient = insuranceService.assignInsuranceToPatient(insurance, 1L);
+        System.out.println(patient);
+
+       var newPatient = insuranceService.disassociateInsuranceFromPatient(patient.getId());
+        System.out.println(newPatient);
 
     }
 
