@@ -25,12 +25,8 @@ public class PatientTests {
 
     @Test
     public void testPatientRepository(){
-        List<Patient> pateintList = patientRepository.findAll();
+        List<Patient> pateintList = patientRepository.findAllPatientWithAppointment();
         System.out.println(pateintList);
-
-        Patient p1= new Patient();
-        patientRepository.save(p1);
-
 
     }
     @Test
