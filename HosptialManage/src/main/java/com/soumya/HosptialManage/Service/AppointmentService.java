@@ -6,9 +6,13 @@ import com.soumya.HosptialManage.Entity.Patient;
 import com.soumya.HosptialManage.Repository.AppointmentRepository;
 import com.soumya.HosptialManage.Repository.DoctorRepository;
 import com.soumya.HosptialManage.Repository.PatientRepository;
+import com.soumya.HosptialManage.dto.AppointmentResponseDto;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -17,6 +21,7 @@ public class AppointmentService {
     private final AppointmentRepository appointmentRepository;
     private final DoctorRepository doctorRepository;
     private final PatientRepository patientRepository;
+    private final ModelMapper modelMapper;
 
     @Transactional
     public Appointment createNewAppointment(Appointment appointment, Long doctorId,Long patientId){
@@ -47,7 +52,16 @@ public class AppointmentService {
     }
 
 
+    public List<AppointmentResponseDto> getAllAppointmentsOfDoctor(Long doctorId) {
 
+        Doctor doctor = doctorRepository.findById(doctorId)
+                .orElseThrow(() -> new RuntimeException("Doctor not found"));
+
+        return doctor.getAppointments()
+                .stream()
+                .map(appointment -> modelMapper.map(appointment, AppointmentResponseDto.class))
+                .toList();
+    }
 
 
 

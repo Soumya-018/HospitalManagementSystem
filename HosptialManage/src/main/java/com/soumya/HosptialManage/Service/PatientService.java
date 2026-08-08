@@ -6,6 +6,8 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class PatientService {
@@ -21,6 +23,9 @@ public class PatientService {
 
         return p1;
 
+    }
+    public List<Patient> getAllPatients() {
+        return patientRepository.findAll();
     }
 
 }
